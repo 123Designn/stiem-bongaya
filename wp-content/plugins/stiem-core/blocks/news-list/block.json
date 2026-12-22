@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stiem/news-list",
+	"version": "1.0.0",
+	"title": "Daftar Berita STIEM",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "Menampilkan daftar berita terbaru dari artikel WordPress.",
+	"textdomain": "stiem-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Informasi Terbaru"
+		},
+		"title": {
+			"type": "string",
+			"default": "Berita & Informasi Kampus"
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		},
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

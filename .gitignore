@@ -1,0 +1,63 @@
+# ============================================================
+# STIEM Bongaya — aturan .gitignore
+# Yang di-commit: kode theme `stiem-bongaya` dan plugin `stiem-core`,
+# dokumentasi, serta file WordPress core yang memang sudah terlacak.
+# ============================================================
+
+# Konfigurasi lokal & rahasia (jangan pernah di-commit)
+/wp-config.php
+/.env
+/.env.*
+!.env.example
+
+# File server lokal
+/.htaccess
+/.user.ini
+/php.ini
+
+# Konten yang diunggah pengguna & file runtime WordPress
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/cache/
+/wp-content/backups/
+/wp-content/backup-*/
+/wp-content/*.log
+/wp-content/debug.log
+
+# Log dan cache umum di root
+*.log
+/wp-content/cache/
+/wp-content/et-cache/
+/cache/
+
+# Database / backup / ekspor lokal
+*.sql
+*.sql.gz
+*.zip
+!/wp-content/themes/stiem-bongaya/**
+!/wp-content/plugins/stiem-core/**
+
+# Tooling & dependency development (bukan bagian dari paket produksi)
+/node_modules/
+/vendor/
+/composer.lock
+/package-lock.json
+/yarn.lock
+
+# Hasil screenshot/otomasi lokal
+/.playwright-mcp/
+
+# Editor & sistem operasi
+/.idea/
+/.vscode/
+/.fleet/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Bahasa/terjemahan hasil build lokal
+/wp-content/languages/

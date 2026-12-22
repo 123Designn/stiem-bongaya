@@ -1,0 +1,295 @@
+/**
+ * Frontend & editor preview styles untuk blok STIEM Core.
+ * Mandiri dengan fallback variabel theme agar blok tetap rapi di theme lain.
+ */
+
+.stiem-block {
+	--stiem-block-primary: var(--stiem-color-primary-dark, #1f2937);
+	--stiem-block-text: var(--stiem-color-text, #1f2937);
+	--stiem-block-muted: var(--stiem-color-muted, #52606d);
+	--stiem-block-surface: var(--stiem-color-surface, #fff);
+	--stiem-block-bg: var(--stiem-color-bg, #f8fafc);
+	--stiem-block-border: var(--stiem-color-border, #d9e2ec);
+	--stiem-block-radius: var(--stiem-radius, 12px);
+	--stiem-block-font-heading: var(--stiem-font-heading, "Plus Jakarta Sans", system-ui, sans-serif);
+	margin-top: 1.75rem;
+	margin-bottom: 1.75rem;
+}
+
+.stiem-block__header {
+	margin-bottom: 1.25rem;
+}
+
+.stiem-block__eyebrow {
+	margin: 0 0 0.35rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--stiem-block-muted);
+	text-transform: uppercase;
+}
+
+.stiem-block__title {
+	margin: 0;
+	font-family: var(--stiem-block-font-heading);
+	font-size: clamp(1.5rem, 2.6vw, 2rem);
+	font-weight: 800;
+	line-height: 1.2;
+	color: var(--stiem-block-primary);
+}
+
+.stiem-block__empty {
+	padding: 1rem 1.15rem;
+	font-size: 0.95rem;
+	color: var(--stiem-block-muted);
+	background-color: var(--stiem-block-bg);
+	border: 1px dashed var(--stiem-block-border);
+	border-radius: var(--stiem-block-radius);
+}
+
+/* Quick links */
+.stiem-block .stiem-quick-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.stiem-block .stiem-quick-link {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	min-height: 120px;
+	padding: 1.15rem;
+	color: var(--stiem-block-primary);
+	text-decoration: none;
+	background-color: var(--stiem-block-surface);
+	border: 1px solid var(--stiem-block-border);
+	border-radius: var(--stiem-block-radius);
+	box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+	transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stiem-block .stiem-quick-link:hover,
+.stiem-block .stiem-quick-link:focus {
+	color: var(--stiem-block-primary);
+	border-color: var(--stiem-block-primary);
+	box-shadow: 0 8px 22px rgb(15 23 42 / 10%);
+	transform: translateY(-2px);
+}
+
+.stiem-block .stiem-quick-link__label {
+	font-family: var(--stiem-block-font-heading);
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.stiem-block .stiem-quick-link__description {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--stiem-block-muted);
+}
+
+.stiem-block .stiem-quick-link__arrow {
+	margin-top: auto;
+	font-size: 1.15rem;
+	color: var(--stiem-block-primary);
+}
+
+@media (min-width: 768px) {
+	.stiem-block .stiem-quick-links {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* News list */
+.stiem-block .stiem-news-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+	gap: 1.25rem;
+}
+
+.stiem-block .stiem-news-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--stiem-block-surface);
+	border: 1px solid var(--stiem-block-border);
+	border-radius: var(--stiem-block-radius);
+	box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+
+.stiem-block .stiem-news-card .entry-card__media {
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: var(--stiem-block-bg);
+}
+
+.stiem-block .stiem-news-card .entry-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.stiem-block .stiem-news-card .entry-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1.15rem;
+}
+
+.stiem-block .stiem-news-card .entry-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.75rem;
+	align-items: center;
+	margin-bottom: 0.65rem;
+	font-size: 0.78rem;
+	color: var(--stiem-block-muted);
+}
+
+.stiem-block .stiem-news-card .entry-category a {
+	font-weight: 700;
+	color: var(--stiem-block-primary);
+	text-decoration: none;
+}
+
+.stiem-block .stiem-news-card .entry-card__title {
+	margin: 0 0 0.6rem;
+	font-family: var(--stiem-block-font-heading);
+	font-size: 1.15rem;
+	line-height: 1.35;
+}
+
+.stiem-block .stiem-news-card .entry-card__title a {
+	color: var(--stiem-block-primary);
+	text-decoration: none;
+}
+
+.stiem-block .stiem-news-card .entry-card__title a:hover,
+.stiem-block .stiem-news-card .entry-card__title a:focus {
+	text-decoration: underline;
+}
+
+.stiem-block .stiem-news-card .entry-card__excerpt {
+	margin-bottom: 1rem;
+	font-size: 0.92rem;
+	line-height: 1.6;
+	color: var(--stiem-block-muted);
+}
+
+.stiem-block .stiem-news-card .entry-card__excerpt p {
+	margin-bottom: 0;
+}
+
+.stiem-block .stiem-news-card .entry-card__footer {
+	margin-top: auto;
+}
+
+.stiem-block .stiem-news-card .entry-card__more {
+	display: inline-flex;
+	gap: 0.4rem;
+	align-items: center;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--stiem-block-primary);
+	text-decoration: none;
+}
+
+.stiem-block .stiem-news-card .entry-card__more:hover,
+.stiem-block .stiem-news-card .entry-card__more:focus {
+	text-decoration: underline;
+}
+
+/* CTA PMB */
+.stiem-block--cta-pmb .stiem-block__cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	color: #fff;
+	background: linear-gradient(135deg, #111827 0%, #1f2937 60%, #334155 100%);
+	border-radius: var(--stiem-block-radius);
+}
+
+.stiem-block__cta-content {
+	flex: 1 1 420px;
+	max-width: 720px;
+}
+
+.stiem-block__cta-eyebrow {
+	margin: 0 0 0.4rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #cbd5e1;
+	text-transform: uppercase;
+}
+
+.stiem-block__cta-title {
+	margin: 0 0 0.55rem;
+	font-family: var(--stiem-block-font-heading);
+	font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+	font-weight: 800;
+	line-height: 1.2;
+	color: #fff;
+}
+
+.stiem-block__cta-description {
+	margin: 0;
+	font-size: 0.98rem;
+	line-height: 1.6;
+	color: #dbe3ee;
+}
+
+.stiem-block__cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.stiem-block .stiem-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.65rem 1.05rem;
+	font-size: 0.92rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.stiem-block .stiem-btn--primary {
+	color: #111827;
+	background-color: #fff;
+	border-color: #fff;
+}
+
+.stiem-block .stiem-btn--primary:hover,
+.stiem-block .stiem-btn--primary:focus {
+	color: #111827;
+	background-color: #e2e8f0;
+	border-color: #e2e8f0;
+}
+
+.stiem-block .stiem-btn--outline {
+	color: #fff;
+	background-color: transparent;
+	border-color: rgb(255 255 255 / 55%);
+}
+
+.stiem-block .stiem-btn--outline:hover,
+.stiem-block .stiem-btn--outline:focus {
+	color: #111827;
+	background-color: #fff;
+	border-color: #fff;
+}

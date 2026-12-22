@@ -1,0 +1,243 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "780px",
+			"wideSize": "1320px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"name": "Utama (Placeholder)",
+					"slug": "primary",
+					"color": "#1f2937"
+				},
+				{
+					"name": "Utama Gelap (Placeholder)",
+					"slug": "primary-dark",
+					"color": "#111827"
+				},
+				{
+					"name": "Sekunder (Placeholder)",
+					"slug": "secondary",
+					"color": "#475569"
+				},
+				{
+					"name": "Aksen (Placeholder)",
+					"slug": "accent",
+					"color": "#334155"
+				},
+				{
+					"name": "Latar (Placeholder)",
+					"slug": "base",
+					"color": "#f8fafc"
+				},
+				{
+					"name": "Permukaan (Placeholder)",
+					"slug": "surface",
+					"color": "#ffffff"
+				},
+				{
+					"name": "Teks (Placeholder)",
+					"slug": "text",
+					"color": "#1f2937"
+				},
+				{
+					"name": "Teks Redup (Placeholder)",
+					"slug": "muted",
+					"color": "#52606d"
+				},
+				{
+					"name": "Garis (Placeholder)",
+					"slug": "border",
+					"color": "#d9e2ec"
+				},
+				{
+					"name": "Teks di Atas Utama (Placeholder)",
+					"slug": "on-primary",
+					"color": "#ffffff"
+				}
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"name": "Judul (Heading)",
+					"slug": "heading",
+					"fontFamily": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"name": "Isi (Body)",
+					"slug": "body",
+					"fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{
+					"name": "Kecil",
+					"slug": "small",
+					"size": "0.875rem"
+				},
+				{
+					"name": "Normal",
+					"slug": "medium",
+					"size": "1rem"
+				},
+				{
+					"name": "Besar",
+					"slug": "large",
+					"size": "1.25rem"
+				},
+				{
+					"name": "Sangat Besar",
+					"slug": "x-large",
+					"size": "clamp(1.75rem, 3vw, 2.25rem)"
+				},
+				{
+					"name": "Judul Utama",
+					"slug": "xx-large",
+					"size": "clamp(2.25rem, 4vw, 3rem)"
+				}
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [
+				"px",
+				"rem",
+				"em",
+				"%",
+				"vw",
+				"vh"
+			],
+			"spacingSizes": [
+				{
+					"name": "XS",
+					"slug": "20",
+					"size": "0.5rem"
+				},
+				{
+					"name": "S",
+					"slug": "30",
+					"size": "1rem"
+				},
+				{
+					"name": "M",
+					"slug": "40",
+					"size": "1.5rem"
+				},
+				{
+					"name": "L",
+					"slug": "50",
+					"size": "2rem"
+				},
+				{
+					"name": "XL",
+					"slug": "60",
+					"size": "3rem"
+				},
+				{
+					"name": "2XL",
+					"slug": "70",
+					"size": "4rem"
+				}
+			]
+		},
+		"border": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"shadow": {
+			"presets": [
+				{
+					"name": "Lembut",
+					"slug": "soft",
+					"shadow": "0 1px 2px rgb(15 23 42 / 5%)"
+				},
+				{
+					"name": "Sedang",
+					"slug": "medium",
+					"shadow": "0 8px 24px rgb(15 23 42 / 10%)"
+				}
+			]
+		},
+		"custom": {
+			"container": "1320px",
+			"radius": {
+				"sm": "8px",
+				"md": "12px",
+				"lg": "16px"
+			},
+			"sectionGap": "clamp(2.5rem, 5vw, 4rem)"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|text"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.65"
+		},
+		"spacing": {
+			"blockGap": "var:preset|spacing|40"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var:preset|color|primary"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				}
+			},
+			"heading": {
+				"color": {
+					"text": "var:preset|color|primary-dark"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "700",
+					"lineHeight": "1.25"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|primary",
+					"text": "var:preset|color|on-primary"
+				},
+				"typography": {
+					"fontWeight": "600"
+				},
+				"border": {
+					"radius": "8px"
+				}
+			}
+		}
+	}
+}

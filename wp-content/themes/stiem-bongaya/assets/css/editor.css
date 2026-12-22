@@ -1,0 +1,39 @@
+/**
+ * Editor styles awal theme STIEM Bongaya.
+ * Token warna masih placeholder netral hingga logo resmi tersedia.
+ */
+
+:root {
+	--stiem-color-primary: var(--wp--preset--color--primary, #1f2937);
+	--stiem-color-primary-dark: var(--wp--preset--color--primary-dark, #111827);
+	--stiem-color-bg: var(--wp--preset--color--base, #f8fafc);
+	--stiem-color-surface: var(--wp--preset--color--surface, #ffffff);
+	--stiem-color-text: var(--wp--preset--color--text, #1f2937);
+	--stiem-color-muted: var(--wp--preset--color--muted, #52606d);
+	--stiem-color-border: var(--wp--preset--color--border, #d9e2ec);
+	--stiem-font-heading: var(--wp--preset--font-family--heading, system-ui, sans-serif);
+	--stiem-font-body: var(--wp--preset--font-family--body, system-ui, sans-serif);
+}
+
+.editor-styles-wrapper {
+	font-family: var(--stiem-font-body);
+	line-height: 1.65;
+	color: var(--stiem-color-text);
+	background-color: var(--stiem-color-surface);
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	font-family: var(--stiem-font-heading);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--stiem-color-primary-dark);
+}
+
+.editor-styles-wrapper a {
+	color: var(--stiem-color-primary);
+}

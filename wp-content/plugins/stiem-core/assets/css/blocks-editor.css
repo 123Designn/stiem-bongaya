@@ -1,0 +1,11 @@
+/* Styling tambahan khusus editor Gutenberg */
+.editor-styles-wrapper .stiem-block {
+	margin-top: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.wp-block-stiem-quick-links,
+.wp-block-stiem-news-list,
+.wp-block-stiem-cta-pmb {
+	box-sizing: border-box;
+}

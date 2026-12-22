@@ -1,0 +1,67 @@
+.stiem-settings .stiem-settings-card {
+	max-width: 1100px;
+	padding: 1rem 1.25rem;
+	margin-top: 1.25rem;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgb(0 0 0 / 4%);
+}
+
+.stiem-settings .stiem-settings-card h2 {
+	padding: 0;
+	margin-top: 0;
+	font-size: 1.25rem;
+}
+
+.stiem-settings .stiem-settings-card .form-table th {
+	width: 240px;
+	padding-top: 16px;
+}
+
+.stiem-settings .stiem-settings-card .form-table td {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+.stiem-settings .stiem-settings-multiselect {
+	min-width: 380px;
+	max-width: 100%;
+}
+
+.stiem-settings .stiem-settings-quick-links {
+	margin-top: 0.75rem;
+}
+
+.stiem-settings .stiem-settings-quick-links th,
+.stiem-settings .stiem-settings-quick-links td {
+	vertical-align: middle;
+}
+
+.stiem-settings .stiem-settings-quick-links td:nth-child(1) {
+	width: 20%;
+}
+
+.stiem-settings .stiem-settings-quick-links td:nth-child(2) {
+	width: 28%;
+}
+
+.stiem-settings .stiem-settings-quick-links td:nth-child(3) {
+	width: 44%;
+}
+
+.stiem-settings .stiem-settings-quick-links td:nth-child(4) {
+	width: 8%;
+	text-align: center;
+}
+
+@media screen and (max-width: 782px) {
+	.stiem-settings .stiem-settings-card {
+		padding: 0.75rem;
+	}
+
+	.stiem-settings .stiem-settings-multiselect {
+		min-width: 0;
+		width: 100%;
+	}
+}

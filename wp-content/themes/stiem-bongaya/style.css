@@ -1,0 +1,43 @@
+/*
+Theme Name: STIEM Bongaya
+Theme URI: https://github.com/123Designn/web-informasi
+Author: Tim Website STIEM Bongaya
+Author URI: https://github.com/123Designn/web-informasi
+Description: Custom theme portal informasi resmi STIEM Bongaya. Classic/hybrid theme berbasis Gutenberg, Bootstrap 5.3 lokal, dan vanilla JavaScript.
+Version: 0.1.0
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: stiem-bongaya
+Tags: custom-logo, custom-menu, featured-images, translation-ready, block-styles, wide-blocks
+*/
+
+/*
+ * Catatan:
+ * - File ini wajib ada untuk metadata theme WordPress.
+ * - Styling utama ada di assets/css/theme.css agar mudah dikelola.
+ * - Design tokens di bawah ini masih PLACEHOLDER NETRAL (bukan warna logo resmi)
+ *   dan akan diganti setelah aset logo resmi STIEM Bongaya tersedia.
+ */
+
+:root {
+	--stiem-color-primary: var(--wp--preset--color--primary, #1f2937);
+	--stiem-color-primary-dark: var(--wp--preset--color--primary-dark, #111827);
+	--stiem-color-secondary: var(--wp--preset--color--secondary, #475569);
+	--stiem-color-accent: var(--wp--preset--color--accent, #334155);
+	--stiem-color-bg: var(--wp--preset--color--base, #f8fafc);
+	--stiem-color-surface: var(--wp--preset--color--surface, #ffffff);
+	--stiem-color-text: var(--wp--preset--color--text, #1f2937);
+	--stiem-color-muted: var(--wp--preset--color--muted, #52606d);
+	--stiem-color-border: var(--wp--preset--color--border, #d9e2ec);
+	--stiem-color-on-primary: var(--wp--preset--color--on-primary, #ffffff);
+	--stiem-radius-sm: var(--wp--custom--radius--sm, 8px);
+	--stiem-radius: var(--wp--custom--radius--md, 12px);
+	--stiem-radius-lg: var(--wp--custom--radius--lg, 16px);
+	--stiem-container: var(--wp--custom--container, 1320px);
+	--stiem-section-gap: var(--wp--custom--section-gap, clamp(2.5rem, 5vw, 4rem));
+	--stiem-font-heading: var(--wp--preset--font-family--heading, system-ui, sans-serif);
+	--stiem-font-body: var(--wp--preset--font-family--body, system-ui, sans-serif);
+}

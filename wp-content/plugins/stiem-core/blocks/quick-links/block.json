@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stiem/quick-links",
+	"version": "1.0.0",
+	"title": "Tautan Layanan STIEM",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Menampilkan tautan layanan dari pengaturan Portal STIEM.",
+	"textdomain": "stiem-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Akses Cepat"
+		},
+		"title": {
+			"type": "string",
+			"default": "Layanan & Tautan Cepat"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}
