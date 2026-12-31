@@ -4,12 +4,17 @@
  */
 
 .stiem-block {
-	--stiem-block-primary: var(--stiem-color-primary-dark, #1f2937);
-	--stiem-block-text: var(--stiem-color-text, #1f2937);
-	--stiem-block-muted: var(--stiem-color-muted, #52606d);
-	--stiem-block-surface: var(--stiem-color-surface, #fff);
-	--stiem-block-bg: var(--stiem-color-bg, #f8fafc);
-	--stiem-block-border: var(--stiem-color-border, #d9e2ec);
+	--stiem-block-primary: var(--stiem-color-primary-dark, #101828);
+	--stiem-block-gold: var(--stiem-color-primary, #f5b700);
+	--stiem-block-secondary: var(--stiem-color-secondary, #8a5a00);
+	--stiem-block-accent: var(--stiem-color-accent, #ffe9a8);
+	--stiem-block-on-primary: var(--stiem-color-on-primary, #111827);
+	--stiem-block-on-dark: var(--stiem-color-on-dark, #ffffff);
+	--stiem-block-text: var(--stiem-color-text, #172033);
+	--stiem-block-muted: var(--stiem-color-muted, #5a6474);
+	--stiem-block-surface: var(--stiem-color-surface, #ffffff);
+	--stiem-block-bg: var(--stiem-color-bg, #faf8f3);
+	--stiem-block-border: var(--stiem-color-border, #e5dfd2);
 	--stiem-block-radius: var(--stiem-radius, 12px);
 	--stiem-block-font-heading: var(--stiem-font-heading, "Plus Jakarta Sans", system-ui, sans-serif);
 	margin-top: 1.75rem;
@@ -73,7 +78,7 @@
 .stiem-block .stiem-quick-link:hover,
 .stiem-block .stiem-quick-link:focus {
 	color: var(--stiem-block-primary);
-	border-color: var(--stiem-block-primary);
+	border-color: var(--stiem-block-gold);
 	box-shadow: 0 8px 22px rgb(15 23 42 / 10%);
 	transform: translateY(-2px);
 }
@@ -94,7 +99,7 @@
 .stiem-block .stiem-quick-link__arrow {
 	margin-top: auto;
 	font-size: 1.15rem;
-	color: var(--stiem-block-primary);
+	color: var(--stiem-block-secondary);
 }
 
 @media (min-width: 768px) {
@@ -153,9 +158,20 @@
 }
 
 .stiem-block .stiem-news-card .entry-category a {
+	display: inline-block;
+	padding: 0.1rem 0.5rem;
 	font-weight: 700;
 	color: var(--stiem-block-primary);
 	text-decoration: none;
+	text-transform: uppercase;
+	background-color: var(--stiem-block-accent);
+	border: 1px solid var(--stiem-block-gold);
+	border-radius: 999px;
+}
+
+.stiem-block .stiem-news-card .entry-category a:hover,
+.stiem-block .stiem-news-card .entry-category a:focus {
+	background-color: var(--stiem-block-gold);
 }
 
 .stiem-block .stiem-news-card .entry-card__title {
@@ -213,8 +229,8 @@
 	align-items: center;
 	justify-content: space-between;
 	padding: clamp(1.5rem, 4vw, 2.5rem);
-	color: #fff;
-	background: linear-gradient(135deg, #111827 0%, #1f2937 60%, #334155 100%);
+	color: var(--stiem-block-primary);
+	background: linear-gradient(135deg, var(--stiem-block-gold) 0%, var(--stiem-block-accent) 100%);
 	border-radius: var(--stiem-block-radius);
 }
 
@@ -226,9 +242,9 @@
 .stiem-block__cta-eyebrow {
 	margin: 0 0 0.4rem;
 	font-size: 0.78rem;
-	font-weight: 700;
+	font-weight: 800;
 	letter-spacing: 0.08em;
-	color: #cbd5e1;
+	color: var(--stiem-block-primary);
 	text-transform: uppercase;
 }
 
@@ -238,14 +254,14 @@
 	font-size: clamp(1.4rem, 2.6vw, 1.9rem);
 	font-weight: 800;
 	line-height: 1.2;
-	color: #fff;
+	color: var(--stiem-block-primary);
 }
 
 .stiem-block__cta-description {
 	margin: 0;
 	font-size: 0.98rem;
 	line-height: 1.6;
-	color: #dbe3ee;
+	color: var(--stiem-block-primary);
 }
 
 .stiem-block__cta-actions {
@@ -269,27 +285,27 @@
 }
 
 .stiem-block .stiem-btn--primary {
-	color: #111827;
-	background-color: #fff;
-	border-color: #fff;
+	color: var(--stiem-block-on-dark);
+	background-color: var(--stiem-block-primary);
+	border-color: var(--stiem-block-primary);
 }
 
 .stiem-block .stiem-btn--primary:hover,
 .stiem-block .stiem-btn--primary:focus {
-	color: #111827;
-	background-color: #e2e8f0;
-	border-color: #e2e8f0;
+	color: var(--stiem-block-primary);
+	background-color: var(--stiem-block-surface);
+	border-color: var(--stiem-block-primary);
 }
 
 .stiem-block .stiem-btn--outline {
-	color: #fff;
+	color: var(--stiem-block-primary);
 	background-color: transparent;
-	border-color: rgb(255 255 255 / 55%);
+	border-color: var(--stiem-block-primary);
 }
 
 .stiem-block .stiem-btn--outline:hover,
 .stiem-block .stiem-btn--outline:focus {
-	color: #111827;
-	background-color: #fff;
-	border-color: #fff;
+	color: var(--stiem-block-on-dark);
+	background-color: var(--stiem-block-primary);
+	border-color: var(--stiem-block-primary);
 }

@@ -13,53 +13,58 @@
 			"defaultDuotone": false,
 			"palette": [
 				{
-					"name": "Utama (Placeholder)",
+					"name": "Kuning Telur (Utama)",
 					"slug": "primary",
-					"color": "#1f2937"
+					"color": "#f5b700"
 				},
 				{
-					"name": "Utama Gelap (Placeholder)",
+					"name": "Tinta Gelap (Utama Gelap)",
 					"slug": "primary-dark",
-					"color": "#111827"
+					"color": "#101828"
 				},
 				{
-					"name": "Sekunder (Placeholder)",
+					"name": "Emas Tua (Sekunder)",
 					"slug": "secondary",
-					"color": "#475569"
+					"color": "#8a5a00"
 				},
 				{
-					"name": "Aksen (Placeholder)",
+					"name": "Kuning Lembut (Aksen)",
 					"slug": "accent",
-					"color": "#334155"
+					"color": "#ffe9a8"
 				},
 				{
-					"name": "Latar (Placeholder)",
+					"name": "Latar Krem (Dasar)",
 					"slug": "base",
-					"color": "#f8fafc"
+					"color": "#faf8f3"
 				},
 				{
-					"name": "Permukaan (Placeholder)",
+					"name": "Permukaan",
 					"slug": "surface",
 					"color": "#ffffff"
 				},
 				{
-					"name": "Teks (Placeholder)",
+					"name": "Teks",
 					"slug": "text",
-					"color": "#1f2937"
+					"color": "#172033"
 				},
 				{
-					"name": "Teks Redup (Placeholder)",
+					"name": "Teks Redup",
 					"slug": "muted",
-					"color": "#52606d"
+					"color": "#5a6474"
 				},
 				{
-					"name": "Garis (Placeholder)",
+					"name": "Garis",
 					"slug": "border",
-					"color": "#d9e2ec"
+					"color": "#e5dfd2"
 				},
 				{
-					"name": "Teks di Atas Utama (Placeholder)",
+					"name": "Teks di Atas Kuning",
 					"slug": "on-primary",
+					"color": "#111827"
+				},
+				{
+					"name": "Teks di Atas Gelap",
+					"slug": "on-dark",
 					"color": "#ffffff"
 				}
 			]
@@ -195,7 +200,7 @@
 		"elements": {
 			"link": {
 				"color": {
-					"text": "var:preset|color|primary"
+					"text": "var:preset|color|primary-dark"
 				},
 				"typography": {
 					"textDecoration": "underline"

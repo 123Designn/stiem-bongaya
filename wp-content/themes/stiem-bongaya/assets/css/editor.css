@@ -1,16 +1,18 @@
 /**
- * Editor styles awal theme STIEM Bongaya.
- * Token warna masih placeholder netral hingga logo resmi tersedia.
+ * Editor styles theme STIEM Bongaya.
+ * Token warna mengikuti palet theme.json (kuning telur + tinta gelap).
  */
 
 :root {
-	--stiem-color-primary: var(--wp--preset--color--primary, #1f2937);
-	--stiem-color-primary-dark: var(--wp--preset--color--primary-dark, #111827);
-	--stiem-color-bg: var(--wp--preset--color--base, #f8fafc);
+	--stiem-color-primary: var(--wp--preset--color--primary, #f5b700);
+	--stiem-color-primary-dark: var(--wp--preset--color--primary-dark, #101828);
+	--stiem-color-secondary: var(--wp--preset--color--secondary, #8a5a00);
+	--stiem-color-bg: var(--wp--preset--color--base, #faf8f3);
 	--stiem-color-surface: var(--wp--preset--color--surface, #ffffff);
-	--stiem-color-text: var(--wp--preset--color--text, #1f2937);
-	--stiem-color-muted: var(--wp--preset--color--muted, #52606d);
-	--stiem-color-border: var(--wp--preset--color--border, #d9e2ec);
+	--stiem-color-text: var(--wp--preset--color--text, #172033);
+	--stiem-color-muted: var(--wp--preset--color--muted, #5a6474);
+	--stiem-color-border: var(--wp--preset--color--border, #e5dfd2);
+	--stiem-color-on-primary: var(--wp--preset--color--on-primary, #111827);
 	--stiem-font-heading: var(--wp--preset--font-family--heading, system-ui, sans-serif);
 	--stiem-font-body: var(--wp--preset--font-family--body, system-ui, sans-serif);
 }
@@ -35,5 +37,9 @@
 }
 
 .editor-styles-wrapper a {
-	color: var(--stiem-color-primary);
+	color: var(--stiem-color-primary-dark);
+}
+
+.editor-styles-wrapper a:hover {
+	color: var(--stiem-color-secondary);
 }

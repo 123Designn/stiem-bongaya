@@ -24,6 +24,12 @@ $stiem_pmb_url = esc_url(
 
 $stiem_cta_label = trim( (string) get_option( 'stiem_homepage_cta_primary_label', '' ) );
 $stiem_cta_label = '' !== $stiem_cta_label ? $stiem_cta_label : __( 'Daftar Sekarang', 'stiem-bongaya' );
+
+$stiem_utility_tagline = trim( (string) get_bloginfo( 'description' ) );
+if ( '' === $stiem_utility_tagline ) {
+	$stiem_utility_tagline = __( 'Portal Informasi Resmi STIEM Bongaya', 'stiem-bongaya' );
+}
+$stiem_utility_tagline = apply_filters( 'stiem_bongaya_utility_tagline', $stiem_utility_tagline );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -41,7 +47,7 @@ $stiem_cta_label = '' !== $stiem_cta_label ? $stiem_cta_label : __( 'Daftar Seka
 		<div class="container">
 			<div class="site-utility__inner">
 				<p class="site-utility__tagline">
-					<?php echo esc_html( apply_filters( 'stiem_bongaya_utility_tagline', __( 'Portal Informasi Resmi STIEM Bongaya', 'stiem-bongaya' ) ) ); ?>
+					<?php echo esc_html( $stiem_utility_tagline ); ?>
 				</p>
 
 				<div class="site-utility__actions">
@@ -74,14 +80,28 @@ $stiem_cta_label = '' !== $stiem_cta_label ? $stiem_cta_label : __( 'Daftar Seka
 	<div class="site-header__main">
 		<div class="container">
 			<div class="site-header__main-inner">
-				<?php if ( has_custom_logo() ) : ?>
-					<div class="site-branding stiem-brand"><?php the_custom_logo(); ?></div>
-				<?php else : ?>
-					<a class="stiem-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<a class="stiem-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<?php
+					if ( has_custom_logo() ) {
+						$stiem_logo_id = (int) get_theme_mod( 'custom_logo' );
+						echo wp_get_attachment_image(
+							$stiem_logo_id,
+							'full',
+							false,
+							array(
+								'class'   => 'stiem-brand__logo',
+								'alt'     => '',
+								'loading' => 'eager',
+								'sizes'   => '(max-width: 359px) 34px, (max-width: 399px) 38px, (max-width: 575px) 44px, (max-width: 991px) 52px, 60px',
+							)
+						);
+					}
+					?>
+					<span class="stiem-brand__text">
 						<span class="stiem-brand__name"><?php bloginfo( 'name' ); ?></span>
 						<span class="stiem-brand__sub"><?php esc_html_e( 'Portal Informasi', 'stiem-bongaya' ); ?></span>
-					</a>
-				<?php endif; ?>
+					</span>
+				</a>
 
 				<div class="stiem-nav-actions">
 					<button

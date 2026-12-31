@@ -34,6 +34,9 @@ if ( '' !== $footer_copyright ) {
 		<div class="row gy-4 align-items-start">
 			<div class="col-12 <?php echo $has_map ? 'col-lg-5' : 'col-lg-7'; ?>">
 				<p class="site-title"><?php bloginfo( 'name' ); ?></p>
+				<?php if ( '' !== trim( (string) get_bloginfo( 'description' ) ) ) : ?>
+					<p class="site-footer__fullname"><?php bloginfo( 'description' ); ?></p>
+				<?php endif; ?>
 				<?php if ( '' !== $footer_display ) : ?>
 					<p class="site-description"><?php echo esc_html( $footer_display ); ?></p>
 				<?php endif; ?>

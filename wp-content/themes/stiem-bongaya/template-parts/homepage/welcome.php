@@ -32,7 +32,7 @@ $welcome_eyebrow = (string) get_option( 'stiem_homepage_welcome_eyebrow', esc_ht
 ?>
 <section class="stiem-home-section stiem-home-section--welcome" aria-labelledby="stiem-welcome-title">
 	<div class="container">
-		<div class="row g-4 g-lg-5 align-items-center">
+		<div class="row g-4 g-xl-5 align-items-center">
 			<?php if ( $welcome_image ) : ?>
 				<div class="col-12 col-lg-5">
 					<div class="stiem-welcome__media"><?php echo wp_kses_post( $welcome_image ); ?></div>

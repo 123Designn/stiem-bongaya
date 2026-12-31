@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'STIEM_BONGAYA_VERSION' ) ) {
-	define( 'STIEM_BONGAYA_VERSION', '0.1.0' );
+	define( 'STIEM_BONGAYA_VERSION', '0.2.7' );
 }
 
 if ( ! defined( 'STIEM_BONGAYA_DIR' ) ) {

@@ -232,6 +232,59 @@ if ( ! function_exists( 'stiem_core_get_meta_field_definitions' ) ) {
 					),
 				),
 			),
+			'akreditasi'    => array(
+				'box_title'       => __( 'Data Akreditasi', 'stiem-core' ),
+				'box_description' => __( 'Lengkapi detail dokumen akreditasi. Judul menampilkan nama akreditasi, misalnya "Akreditasi Program Studi Akuntansi". Pilih Program Studi / Unit di bawah ini agar dokumen tampil pada blok kelompok yang tepat. Daftar pilihan dapat dikelola di menu Akreditasi -> Kelompok. Unggah dokumen PDF lewat Media, lalu tempel URL-nya pada kolom Tautan Dokumen.', 'stiem-core' ),
+				'fields'          => array(
+					'_stiem_akreditasi_jenis'         => array(
+						'label'       => __( 'Jenis Akreditasi', 'stiem-core' ),
+						'type'        => 'select',
+						'options'     => array(
+							''              => __( '- Pilih jenis akreditasi -', 'stiem-core' ),
+							'Institusi'     => __( 'Institusi (Kampus)', 'stiem-core' ),
+							'Program Studi' => __( 'Program Studi', 'stiem-core' ),
+							'Lainnya'       => __( 'Lainnya', 'stiem-core' ),
+						),
+						'description' => __( 'Pilih cakupan akreditasi: institusi/kampus atau program studi.', 'stiem-core' ),
+					),
+					'_stiem_akreditasi_program_studi' => array(
+						'label'       => __( 'Program Studi / Unit', 'stiem-core' ),
+						'type'        => 'select',
+						'options'     => stiem_core_get_accreditation_group_options(),
+						'description' => __( 'Pilih program studi atau unit yang diakreditasi. Pilihan ini menentukan blok kelompok di halaman Akreditasi. Kelola daftar pilihan di menu Akreditasi -> Kelompok.', 'stiem-core' ),
+					),
+					'_stiem_akreditasi_status'        => array(
+						'label'       => __( 'Status / Peringkat Akreditasi', 'stiem-core' ),
+						'type'        => 'select',
+						'options'     => array(
+							''                    => __( '- Pilih status akreditasi -', 'stiem-core' ),
+							'Unggul'              => __( 'Unggul', 'stiem-core' ),
+							'Baik Sekali'         => __( 'Baik Sekali', 'stiem-core' ),
+							'Baik'                => __( 'Baik', 'stiem-core' ),
+							'A'                   => __( 'A', 'stiem-core' ),
+							'B'                   => __( 'B', 'stiem-core' ),
+							'C'                   => __( 'C', 'stiem-core' ),
+							'Belum Terakreditasi' => __( 'Belum Terakreditasi', 'stiem-core' ),
+						),
+						'description' => __( 'Pilih status/peringkat sesuai sertifikat resmi, misalnya Baik, Baik Sekali, atau Unggul.', 'stiem-core' ),
+					),
+					'_stiem_akreditasi_nomor'  => array(
+						'label'       => __( 'Nomor Akreditasi', 'stiem-core' ),
+						'type'        => 'text',
+						'description' => __( 'Nomor surat keputusan atau sertifikat akreditasi.', 'stiem-core' ),
+					),
+					'_stiem_akreditasi_tahun' => array(
+						'label'       => __( 'Tahun Akreditasi', 'stiem-core' ),
+						'type'        => 'year',
+						'description' => __( 'Tahun akreditasi dalam 4 digit. Contoh: 2020.', 'stiem-core' ),
+					),
+					'_stiem_akreditasi_url'   => array(
+						'label'       => __( 'Tautan Dokumen', 'stiem-core' ),
+						'type'        => 'url',
+						'description' => __( 'Tautan file PDF atau halaman resmi dokumen (https://...). Tautan ini dipakai tombol Unduh di halaman Akreditasi.', 'stiem-core' ),
+					),
+				),
+			),
 			'slider'        => array(
 				'box_title'       => __( 'Pengaturan Slide', 'stiem-core' ),
 				'box_description' => __( 'Judul, kutipan (excerpt) sebagai deskripsi, dan gambar unggulan sebagai gambar desktop. Gunakan atribut urutan pada panel Atribut Halaman untuk mengatur urutan slide.', 'stiem-core' ),

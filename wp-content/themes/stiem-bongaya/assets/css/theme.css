@@ -1,8 +1,8 @@
 /**
  * Styling frontend theme STIEM Bongaya.
  *
- * Design tokens warna di style.css masih placeholder netral dan belum
- * menggunakan warna resmi logo STIEM Bongaya.
+ * Palet warna utama: kuning telur (#f5b700) dengan tinta gelap (#101828)
+ * agar tampilan modern dan kontras teks tetap terjaga.
  */
 
 body {
@@ -28,18 +28,28 @@ h6 {
 }
 
 a {
-	color: var(--stiem-color-primary);
-	text-decoration-thickness: 1px;
+	color: var(--stiem-color-primary-dark);
+	text-decoration-color: var(--stiem-color-primary);
+	text-decoration-thickness: 2px;
 	text-underline-offset: 0.18em;
 }
 
 a:hover {
-	color: var(--stiem-color-primary-dark);
+	color: var(--stiem-color-secondary);
 }
 
 :focus-visible {
-	outline: 3px solid var(--stiem-color-primary);
+	outline: 3px solid var(--stiem-color-primary-dark);
 	outline-offset: 2px;
+}
+
+.site-utility :focus-visible,
+.site-footer :focus-visible,
+.stiem-hero--fallback :focus-visible,
+.stiem-hero--slider .stiem-hero__content :focus-visible,
+.stiem-cta-pmb :focus-visible,
+.stiem-block--cta-pmb :focus-visible {
+	outline-color: var(--stiem-color-primary);
 }
 
 img {
@@ -72,7 +82,7 @@ img {
 	clip: auto !important;
 	clip-path: none;
 	font-weight: 600;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	background-color: var(--stiem-color-primary-dark);
 	border-radius: var(--stiem-radius-sm);
 }
@@ -86,7 +96,7 @@ img {
 	font-weight: 600;
 	color: var(--stiem-color-on-primary);
 	text-decoration: none;
-	background-color: var(--stiem-color-primary-dark);
+	background-color: var(--stiem-color-primary);
 	border-radius: var(--stiem-radius-sm);
 	box-shadow: 0 8px 24px rgb(15 23 42 / 25%);
 }
@@ -106,11 +116,11 @@ img {
 	--bs-btn-color: var(--stiem-color-on-primary);
 	--bs-btn-bg: var(--stiem-color-primary);
 	--bs-btn-border-color: var(--stiem-color-primary);
-	--bs-btn-hover-color: var(--stiem-color-on-primary);
+	--bs-btn-hover-color: var(--stiem-color-on-dark);
 	--bs-btn-hover-bg: var(--stiem-color-primary-dark);
 	--bs-btn-hover-border-color: var(--stiem-color-primary-dark);
-	--bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--stiem-color-border);
-	--bs-btn-active-color: var(--stiem-color-on-primary);
+	--bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--stiem-color-accent);
+	--bs-btn-active-color: var(--stiem-color-on-dark);
 	--bs-btn-active-bg: var(--stiem-color-primary-dark);
 	--bs-btn-active-border-color: var(--stiem-color-primary-dark);
 	--bs-btn-disabled-color: var(--stiem-color-on-primary);
@@ -119,14 +129,14 @@ img {
 }
 
 .btn.stiem-btn--outline {
-	--bs-btn-color: var(--stiem-color-primary);
+	--bs-btn-color: var(--stiem-color-primary-dark);
 	--bs-btn-bg: transparent;
-	--bs-btn-border-color: var(--stiem-color-primary);
+	--bs-btn-border-color: var(--stiem-color-primary-dark);
 	--bs-btn-hover-color: var(--stiem-color-on-primary);
 	--bs-btn-hover-bg: var(--stiem-color-primary);
 	--bs-btn-hover-border-color: var(--stiem-color-primary);
-	--bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--stiem-color-border);
-	--bs-btn-active-color: var(--stiem-color-on-primary);
+	--bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--stiem-color-accent);
+	--bs-btn-active-color: var(--stiem-color-on-dark);
 	--bs-btn-active-bg: var(--stiem-color-primary-dark);
 	--bs-btn-active-border-color: var(--stiem-color-primary-dark);
 }
@@ -140,8 +150,8 @@ img {
 
 .form-control:focus,
 .form-select:focus {
-	border-color: var(--stiem-color-primary);
-	box-shadow: 0 0 0 0.2rem var(--stiem-color-border);
+	border-color: var(--stiem-color-primary-dark);
+	box-shadow: 0 0 0 0.2rem var(--stiem-color-accent);
 }
 
 /* Header dan navigasi */
@@ -173,7 +183,7 @@ img {
 
 .navbar-brand:hover,
 .navbar-brand:focus {
-	color: var(--stiem-color-primary);
+	color: var(--stiem-color-secondary);
 }
 
 .site-branding.navbar-brand {
@@ -548,19 +558,20 @@ img {
 	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.03em;
-	color: var(--stiem-color-primary);
+	color: var(--stiem-color-primary-dark);
 	text-decoration: none;
 	text-transform: uppercase;
-	background-color: var(--stiem-color-bg);
-	border: 1px solid var(--stiem-color-border);
+	background-color: var(--stiem-color-accent);
+	border: 1px solid var(--stiem-color-primary);
 	border-radius: 999px;
 }
 
 .entry-category a:hover,
 .entry-category a:focus {
-	color: var(--stiem-color-primary-dark);
+	color: var(--stiem-color-on-primary);
 	text-decoration: none;
-	background-color: var(--stiem-color-border);
+	background-color: var(--stiem-color-primary);
+	border-color: var(--stiem-color-primary-dark);
 }
 
 .entry-card__title {
@@ -762,7 +773,7 @@ img {
 .entry-content pre {
 	padding: 1rem;
 	overflow-x: auto;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	background-color: var(--stiem-color-primary-dark);
 	border-radius: var(--stiem-radius-sm);
 }
@@ -1047,18 +1058,19 @@ img {
 .site-footer {
 	padding-top: 2.5rem;
 	padding-bottom: 2rem;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	background-color: var(--stiem-color-primary-dark);
+	border-top: 4px solid var(--stiem-color-primary);
 }
 
 .site-footer a {
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 }
 
 .site-footer .site-title {
 	margin-bottom: 0.5rem;
 	font-size: 1.15rem;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 }
 
 .site-footer .site-description {
@@ -1170,8 +1182,8 @@ img {
 .stiem-hero {
 	position: relative;
 	overflow: hidden;
-	color: var(--stiem-color-on-primary);
-	background: linear-gradient(135deg, var(--stiem-color-primary-dark) 0%, var(--stiem-color-primary) 58%, var(--stiem-color-secondary) 100%);
+	color: var(--stiem-color-on-dark);
+	background: linear-gradient(135deg, var(--stiem-color-primary-dark) 0%, var(--stiem-color-text) 55%, var(--stiem-color-secondary) 100%);
 }
 
 .stiem-hero--fallback {
@@ -1203,12 +1215,12 @@ img {
 	padding: 0.32rem 0.8rem;
 	margin: 0 0 1.1rem;
 	font-size: 0.78rem;
-	font-weight: 700;
+	font-weight: 800;
 	letter-spacing: 0.08em;
 	color: var(--stiem-color-on-primary);
 	text-transform: uppercase;
-	background: rgb(255 255 255 / 14%);
-	border: 1px solid rgb(255 255 255 / 24%);
+	background: var(--stiem-color-primary);
+	border: 1px solid var(--stiem-color-primary);
 	border-radius: 999px;
 }
 
@@ -1218,7 +1230,7 @@ img {
 	font-size: clamp(2.5rem, 6vw, 4.25rem);
 	font-weight: 800;
 	line-height: 1.05;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	letter-spacing: -0.02em;
 }
 
@@ -1300,7 +1312,7 @@ img {
 	font-size: 0.8rem;
 	font-weight: 600;
 	line-height: 1.2;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	cursor: pointer;
 	background-color: rgb(15 23 42 / 68%);
 	border: 1px solid rgb(255 255 255 / 36%);
@@ -1379,7 +1391,7 @@ img {
 	padding-top: 0.75rem;
 	margin-top: auto;
 	font-weight: 700;
-	color: var(--stiem-color-primary);
+	color: var(--stiem-color-secondary);
 }
 
 @media (min-width: 768px) {
@@ -1453,8 +1465,8 @@ img {
 
 /* CTA PMB */
 .stiem-cta-pmb {
-	color: var(--stiem-color-on-primary);
-	background: linear-gradient(135deg, var(--stiem-color-primary-dark), var(--stiem-color-primary));
+	color: var(--stiem-color-primary-dark);
+	background: linear-gradient(135deg, var(--stiem-color-primary) 0%, var(--stiem-color-accent) 100%);
 }
 
 .stiem-cta-pmb__inner {
@@ -1468,22 +1480,22 @@ img {
 .stiem-cta-pmb__eyebrow {
 	margin: 0 0 0.5rem;
 	font-size: 0.78rem;
-	font-weight: 700;
+	font-weight: 800;
 	letter-spacing: 0.08em;
-	color: var(--stiem-color-border);
+	color: var(--stiem-color-primary-dark);
 	text-transform: uppercase;
 }
 
 .stiem-cta-pmb__title {
 	margin: 0 0 0.65rem;
 	font-size: clamp(1.6rem, 3vw, 2.25rem);
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-primary-dark);
 }
 
 .stiem-cta-pmb__description {
 	max-width: 620px;
 	margin: 0;
-	color: var(--stiem-color-border);
+	color: var(--stiem-color-primary-dark);
 }
 
 .stiem-cta-pmb__actions {
@@ -1492,15 +1504,27 @@ img {
 	gap: 0.75rem;
 }
 
-.stiem-cta-pmb .btn.stiem-btn--outline {
-	--bs-btn-color: var(--stiem-color-on-primary);
-	--bs-btn-border-color: rgb(255 255 255 / 72%);
+.stiem-cta-pmb .btn-primary {
+	--bs-btn-color: var(--stiem-color-on-dark);
+	--bs-btn-bg: var(--stiem-color-primary-dark);
+	--bs-btn-border-color: var(--stiem-color-primary-dark);
 	--bs-btn-hover-color: var(--stiem-color-primary-dark);
 	--bs-btn-hover-bg: var(--stiem-color-surface);
-	--bs-btn-hover-border-color: var(--stiem-color-surface);
+	--bs-btn-hover-border-color: var(--stiem-color-primary-dark);
 	--bs-btn-active-color: var(--stiem-color-primary-dark);
-	--bs-btn-active-bg: var(--stiem-color-border);
-	--bs-btn-active-border-color: var(--stiem-color-border);
+	--bs-btn-active-bg: var(--stiem-color-accent);
+	--bs-btn-active-border-color: var(--stiem-color-primary-dark);
+}
+
+.stiem-cta-pmb .btn.stiem-btn--outline {
+	--bs-btn-color: var(--stiem-color-primary-dark);
+	--bs-btn-border-color: var(--stiem-color-primary-dark);
+	--bs-btn-hover-color: var(--stiem-color-on-dark);
+	--bs-btn-hover-bg: var(--stiem-color-primary-dark);
+	--bs-btn-hover-border-color: var(--stiem-color-primary-dark);
+	--bs-btn-active-color: var(--stiem-color-on-dark);
+	--bs-btn-active-bg: var(--stiem-color-primary-dark);
+	--bs-btn-active-border-color: var(--stiem-color-primary-dark);
 }
 
 /* Layar sangat kecil (di bawah breakpoint mobile Bootstrap) */
@@ -1574,7 +1598,7 @@ img {
 
 .site-utility {
 	font-size: 0.82rem;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	background-color: var(--stiem-color-primary-dark);
 }
 
@@ -1620,7 +1644,7 @@ img {
 	gap: 0.3rem;
 	align-items: center;
 	font-weight: 600;
-	color: var(--stiem-color-on-primary);
+	color: var(--stiem-color-on-dark);
 	text-decoration: none;
 	white-space: nowrap;
 }
@@ -1629,7 +1653,7 @@ img {
 .site-utility__menu a:focus,
 .site-utility__link:hover,
 .site-utility__link:focus {
-	color: #fff;
+	color: var(--stiem-color-primary);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 }
@@ -1648,9 +1672,10 @@ img {
 
 .site-header .stiem-brand {
 	display: inline-flex;
-	flex-direction: column;
+	gap: 0.75rem;
+	align-items: center;
 	flex-shrink: 0;
-	justify-content: center;
+	justify-content: flex-start;
 	margin-right: auto;
 	color: var(--stiem-color-primary-dark);
 	text-decoration: none;
@@ -1659,7 +1684,23 @@ img {
 
 .site-header .stiem-brand:hover,
 .site-header .stiem-brand:focus {
-	color: var(--stiem-color-primary);
+	color: var(--stiem-color-primary-dark);
+	text-decoration: none;
+}
+
+.site-header .stiem-brand__logo {
+	display: block;
+	flex-shrink: 0;
+	width: auto;
+	height: 60px;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+.site-header .stiem-brand__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
 }
 
 .site-header .stiem-brand__name {
@@ -1667,6 +1708,7 @@ img {
 	font-size: clamp(1.3rem, 2.2vw, 1.7rem);
 	font-weight: 800;
 	letter-spacing: 0.015em;
+	white-space: nowrap;
 }
 
 .site-header .stiem-brand__sub {
@@ -1677,17 +1719,6 @@ img {
 	letter-spacing: 0.11em;
 	color: var(--stiem-color-muted);
 	text-transform: uppercase;
-}
-
-.site-header .stiem-brand .custom-logo-link {
-	display: inline-flex;
-	align-items: center;
-}
-
-.site-header .stiem-brand .custom-logo {
-	display: block;
-	width: auto;
-	max-height: 60px;
 }
 
 .site-header__main .stiem-nav-actions {
@@ -1738,16 +1769,16 @@ img {
 	color: var(--stiem-color-on-primary);
 	text-decoration: none;
 	white-space: nowrap;
-	background-color: var(--stiem-color-primary-dark);
-	border: 1px solid var(--stiem-color-primary-dark);
+	background-color: var(--stiem-color-primary);
+	border: 1px solid var(--stiem-color-primary);
 	border-radius: var(--stiem-radius-sm);
-	transition: background-color 0.2s ease, border-color 0.2s ease;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .stiem-header-cta:hover,
 .stiem-header-cta:focus-visible {
-	color: var(--stiem-color-primary-dark);
-	background-color: var(--stiem-color-surface);
+	color: var(--stiem-color-on-dark);
+	background-color: var(--stiem-color-primary-dark);
 	border-color: var(--stiem-color-primary-dark);
 }
 
@@ -1778,7 +1809,7 @@ img {
 	display: inline-block;
 	width: 1.2rem;
 	height: 1.2rem;
-	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231f2937' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23101828' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 	background-repeat: no-repeat;
 	background-position: center;
 	background-size: 100%;
@@ -1834,7 +1865,7 @@ img {
 .site-header .site-nav .navbar-nav .current_page_item > .nav-link {
 	color: var(--stiem-color-primary-dark);
 	background-color: transparent;
-	box-shadow: inset 0 -3px 0 var(--stiem-color-primary-dark);
+	box-shadow: inset 0 -3px 0 var(--stiem-color-primary);
 }
 
 .site-header .site-nav .dropdown-menu {
@@ -1886,6 +1917,10 @@ img {
 	.site-utility__tagline {
 		flex: 1 1 160px;
 		font-size: 0.74rem;
+		line-height: 1.25;
+		overflow: visible;
+		white-space: normal;
+		text-overflow: clip;
 	}
 
 	.site-header__main-inner {
@@ -1982,8 +2017,9 @@ img {
 	position: relative;
 	max-width: 840px;
 	padding: 1.5rem 1.75rem 2.35rem;
-	color: var(--stiem-color-on-primary);
-	background: linear-gradient(135deg, var(--stiem-color-primary-dark) 0%, var(--stiem-color-primary) 100%);
+	color: var(--stiem-color-on-dark);
+	background: linear-gradient(135deg, var(--stiem-color-primary-dark) 0%, #1f2a3a 100%);
+	border-top: 4px solid var(--stiem-color-primary);
 	border-radius: var(--stiem-radius);
 	box-shadow: 0 18px 40px rgb(15 23 42 / 22%);
 }
@@ -1993,12 +2029,12 @@ img {
 	padding: 0.24rem 0.65rem;
 	margin: 0 0 0.65rem;
 	font-size: 0.72rem;
-	font-weight: 700;
+	font-weight: 800;
 	letter-spacing: 0.08em;
-	color: #fff;
+	color: var(--stiem-color-on-primary);
 	text-transform: uppercase;
-	background: rgb(255 255 255 / 12%);
-	border: 1px solid rgb(255 255 255 / 22%);
+	background: var(--stiem-color-primary);
+	border: 1px solid var(--stiem-color-primary);
 	border-radius: 999px;
 }
 
@@ -2030,8 +2066,8 @@ img {
 .stiem-hero--slider .stiem-hero__toggle:hover,
 .stiem-hero--slider .stiem-hero__toggle:focus-visible {
 	color: var(--stiem-color-on-primary);
-	background-color: var(--stiem-color-primary-dark);
-	border-color: var(--stiem-color-primary-dark);
+	background-color: var(--stiem-color-primary);
+	border-color: var(--stiem-color-primary);
 }
 
 .stiem-hero--slider .carousel-control-prev,
@@ -2061,6 +2097,8 @@ img {
 .stiem-hero--slider .carousel-control-next:hover,
 .stiem-hero--slider .carousel-control-next:focus-visible {
 	background-color: var(--stiem-color-primary-dark);
+	outline: 3px solid var(--stiem-color-primary);
+	outline-offset: 2px;
 }
 
 .stiem-hero--slider .carousel-control-prev-icon,
@@ -2091,7 +2129,7 @@ img {
 }
 
 .stiem-hero--slider .carousel-indicators .active {
-	background-color: #fff;
+	background-color: var(--stiem-color-primary);
 }
 
 @media (max-width: 767.98px) {
@@ -2141,4 +2179,521 @@ img {
 	.stiem-hero--slider .carousel-indicators {
 		bottom: 0.7rem;
 	}
+}
+
+/* Identitas header: logo + nama situs berdampingan, tetap rapi di layar kecil */
+@media (max-width: 991.98px) {
+	.site-header .stiem-brand__logo {
+		height: 52px;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.site-header .stiem-brand {
+		gap: 0.55rem;
+	}
+
+	.site-header .stiem-brand__logo {
+		height: 44px;
+	}
+
+	.site-header .stiem-brand__name {
+		font-size: 1.05rem;
+		letter-spacing: 0.01em;
+	}
+
+	.site-header .stiem-brand__sub {
+		margin-top: 0.16rem;
+		font-size: 0.55rem;
+		letter-spacing: 0.07em;
+	}
+}
+
+@media (max-width: 399.98px) {
+	.site-header__main-inner {
+		gap: 0.4rem;
+	}
+
+	.site-header .stiem-brand {
+		gap: 0.45rem;
+	}
+
+	.site-header .stiem-brand__logo {
+		height: 38px;
+	}
+
+	.site-header .stiem-brand__name {
+		font-size: 0.96rem;
+	}
+
+	.site-header .stiem-brand__sub {
+		display: none;
+	}
+
+	.site-header__main .stiem-nav-actions {
+		gap: 0.3rem;
+		padding-left: 0.25rem;
+	}
+
+	.site-header .stiem-search-toggle {
+		min-width: 2.2rem;
+		min-height: 2.2rem;
+		padding: 0.35rem 0.45rem;
+	}
+
+	.stiem-header-cta {
+		padding-right: 0.5rem;
+		padding-left: 0.5rem;
+	}
+
+	.site-header .navbar-toggler {
+		padding: 0.3rem 0.45rem;
+	}
+}
+
+@media (max-width: 359.98px) {
+	.site-header__main .container {
+		padding-right: 0.65rem;
+		padding-left: 0.65rem;
+	}
+
+	.site-header .stiem-brand {
+		gap: 0.4rem;
+	}
+
+	.site-header .stiem-brand__logo {
+		height: 34px;
+	}
+
+	.site-header .stiem-brand__name {
+		font-size: 0.84rem;
+		letter-spacing: 0;
+	}
+
+	.site-header__main .stiem-nav-actions {
+		gap: 0.2rem;
+		padding-left: 0.15rem;
+	}
+
+	.site-header .stiem-search-toggle {
+		min-width: 2rem;
+		min-height: 2rem;
+		padding: 0.3rem;
+	}
+
+	.stiem-header-cta {
+		min-height: 2.1rem;
+		padding: 0.35rem 0.45rem;
+		font-size: 0.74rem;
+	}
+
+	.site-header .navbar-toggler {
+		padding: 0.25rem 0.4rem;
+	}
+}
+
+/* Halaman Akreditasi */
+.stiem-accreditation-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.stiem-accreditation-card {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem 2rem;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 1.35rem 1.5rem;
+	background-color: var(--stiem-color-surface);
+	border: 1px solid var(--stiem-color-border);
+	border-left: 4px solid var(--stiem-color-primary);
+	border-radius: var(--stiem-radius);
+	box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stiem-accreditation-card:hover {
+	box-shadow: 0 10px 28px rgb(15 23 42 / 10%);
+	transform: translateY(-2px);
+}
+
+.stiem-accreditation-card__main {
+	flex: 1 1 420px;
+	min-width: 0;
+}
+
+.stiem-accreditation-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 0.6rem;
+}
+
+.stiem-accreditation-card__badge {
+	display: inline-block;
+	padding: 0.15rem 0.65rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--stiem-color-primary-dark);
+	text-transform: uppercase;
+	background-color: var(--stiem-color-accent);
+	border: 1px solid var(--stiem-color-primary);
+	border-radius: 999px;
+}
+
+.stiem-accreditation-card__badge--status {
+	color: var(--stiem-color-on-dark);
+	background-color: var(--stiem-color-primary-dark);
+	border-color: var(--stiem-color-primary-dark);
+}
+
+.stiem-accreditation-card__title {
+	margin: 0 0 0.45rem;
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+.stiem-accreditation-card__title a {
+	color: var(--stiem-color-primary-dark);
+	text-decoration: none;
+}
+
+.stiem-accreditation-card__title a:hover,
+.stiem-accreditation-card__title a:focus {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.stiem-accreditation-card__program {
+	margin: 0 0 0.55rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--stiem-color-secondary);
+}
+
+.stiem-accreditation-card__excerpt {
+	margin: 0 0 0.75rem;
+	color: var(--stiem-color-muted);
+}
+
+.stiem-accreditation-card__meta {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem 1.25rem;
+	margin: 0;
+}
+
+.stiem-accreditation-card__meta > div {
+	min-width: 0;
+}
+
+.stiem-accreditation-card__meta dt {
+	margin-bottom: 0.15rem;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--stiem-color-muted);
+	text-transform: uppercase;
+}
+
+.stiem-accreditation-card__meta dd {
+	margin: 0;
+	font-weight: 600;
+	color: var(--stiem-color-text);
+	overflow-wrap: anywhere;
+}
+
+.stiem-accreditation-card__actions {
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 0.5rem;
+	align-items: flex-start;
+	min-width: 170px;
+}
+
+.stiem-accreditation-card__download {
+	display: inline-flex;
+	gap: 0.45rem;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.stiem-accreditation-card__download svg {
+	flex-shrink: 0;
+}
+
+.stiem-accreditation-card__unavailable {
+	font-size: 0.85rem;
+	font-style: italic;
+	color: var(--stiem-color-muted);
+}
+
+.stiem-accreditation-card__detail {
+	display: inline-flex;
+	gap: 0.35rem;
+	align-items: center;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--stiem-color-primary-dark);
+	text-decoration: none;
+}
+
+.stiem-accreditation-card__detail:hover,
+.stiem-accreditation-card__detail:focus {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.stiem-accreditation-empty {
+	padding: 2rem 1.25rem;
+	text-align: center;
+	color: var(--stiem-color-muted);
+	background-color: var(--stiem-color-surface);
+	border: 1px dashed var(--stiem-color-border);
+	border-radius: var(--stiem-radius);
+}
+
+.stiem-accreditation-empty h2 {
+	margin-bottom: 0.5rem;
+	font-size: 1.25rem;
+	color: var(--stiem-color-primary-dark);
+}
+
+.stiem-accreditation-empty p {
+	margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+	.stiem-accreditation-card {
+		padding: 1.15rem;
+	}
+
+	.stiem-accreditation-card__actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		width: 100%;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.stiem-accreditation-card__meta {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 399.98px) {
+	.stiem-accreditation-card__actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.stiem-accreditation-card__download {
+		justify-content: center;
+	}
+
+	.stiem-accreditation-card__detail {
+		justify-content: center;
+	}
+}
+
+/* Pengelompokan halaman Akreditasi */
+.stiem-accreditation-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 2.25rem;
+}
+
+.stiem-accreditation-group__header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 1rem;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 0.65rem;
+	margin-bottom: 1rem;
+	border-bottom: 2px solid var(--stiem-color-primary);
+}
+
+.stiem-accreditation-group__title {
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+	margin: 0;
+	font-size: 1.35rem;
+	line-height: 1.25;
+	color: var(--stiem-color-primary-dark);
+}
+
+.stiem-accreditation-group__title::before {
+	flex-shrink: 0;
+	width: 0.6rem;
+	height: 0.6rem;
+	content: "";
+	background-color: var(--stiem-color-primary);
+	border-radius: 50%;
+}
+
+.stiem-accreditation-group__count {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--stiem-color-muted);
+}
+
+/* Halaman Tentang Kampus */
+.site-header .site-nav .navbar-nav .current-menu-ancestor > .nav-link,
+.site-header .site-nav .navbar-nav .current-menu-parent > .nav-link {
+	color: var(--stiem-color-primary-dark);
+	background-color: transparent;
+	box-shadow: inset 0 -3px 0 var(--stiem-color-primary);
+}
+
+.site-header .site-nav .dropdown-toggle::after {
+	margin-left: 0.4rem;
+	vertical-align: 0.16em;
+}
+
+.stiem-about__header,
+.stiem-about__featured,
+.stiem-about__content {
+	max-width: 780px;
+	margin-inline: auto;
+}
+
+.stiem-about__header {
+	margin-bottom: 1.5rem;
+}
+
+.stiem-about__title {
+	margin: 0;
+	font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+}
+
+.stiem-about__featured {
+	margin-top: 0;
+	margin-bottom: 2rem;
+	overflow: hidden;
+	border-radius: var(--stiem-radius);
+}
+
+.stiem-about__featured img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.stiem-about__content {
+	margin-bottom: 2.5rem;
+}
+
+.stiem-about-sections {
+	padding-top: 2rem;
+	border-top: 1px solid var(--stiem-color-border);
+}
+
+.stiem-about-sections__header {
+	margin-bottom: 1.25rem;
+}
+
+.stiem-about-sections__title {
+	margin: 0;
+	font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+}
+
+.stiem-about-sections__description {
+	margin: 0.4rem 0 0;
+	color: var(--stiem-color-muted);
+}
+
+.stiem-about-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.stiem-about-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 1.25rem;
+	color: inherit;
+	text-decoration: none;
+	background-color: var(--stiem-color-surface);
+	border: 1px solid var(--stiem-color-border);
+	border-top: 4px solid var(--stiem-color-primary);
+	border-radius: var(--stiem-radius);
+	box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stiem-about-card:hover,
+.stiem-about-card:focus {
+	color: inherit;
+	text-decoration: none;
+	box-shadow: 0 10px 28px rgb(15 23 42 / 10%);
+	transform: translateY(-2px);
+}
+
+.stiem-about-card:focus-visible {
+	outline: 3px solid var(--stiem-color-primary);
+	outline-offset: 2px;
+}
+
+.stiem-about-card__eyebrow {
+	margin-bottom: 0.4rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--stiem-color-secondary);
+	text-transform: uppercase;
+}
+
+.stiem-about-card__title {
+	margin: 0 0 0.5rem;
+	font-size: 1.2rem;
+	line-height: 1.3;
+	color: var(--stiem-color-primary-dark);
+}
+
+.stiem-about-card__excerpt {
+	flex: 1 1 auto;
+	margin: 0 0 0.9rem;
+	color: var(--stiem-color-muted);
+}
+
+.stiem-about-card__link {
+	font-weight: 600;
+	color: var(--stiem-color-primary-dark);
+}
+
+@media (max-width: 991.98px) {
+	.stiem-about-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.site-header .site-nav .navbar-nav .current-menu-ancestor > .nav-link,
+	.site-header .site-nav .navbar-nav .current-menu-parent > .nav-link {
+		background-color: var(--stiem-color-bg);
+		box-shadow: none;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.stiem-about-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Nama lengkap institusi di footer */
+.site-footer__fullname {
+	margin: 0 0 0.9rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--stiem-color-accent);
 }

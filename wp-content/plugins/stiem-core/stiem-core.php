@@ -3,7 +3,7 @@
  * Plugin Name: STIEM Core
  * Plugin URI: https://github.com/123Designn/web-informasi
  * Description: Fitur inti institusi STIEM Bongaya: custom post type, taxonomy, peran, metadata, pengaturan situs, dan fitur yang tetap berjalan walau theme diganti.
- * Version: 0.8.0
+ * Version: 0.11.1
  * Requires at least: 7.2
  * Requires PHP: 7.4
  * Author: Tim Website STIEM Bongaya
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'STIEM_CORE_VERSION' ) ) {
-	define( 'STIEM_CORE_VERSION', '0.8.0' );
+	define( 'STIEM_CORE_VERSION', '0.11.1' );
 }
 
 if ( ! defined( 'STIEM_CORE_FILE' ) ) {

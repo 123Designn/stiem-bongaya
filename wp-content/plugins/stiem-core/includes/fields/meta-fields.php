@@ -371,6 +371,17 @@ if ( ! function_exists( 'stiem_core_save_meta_fields' ) ) {
 				update_post_meta( $post_id, $meta_key, $value );
 			}
 		}
+
+		if ( 'akreditasi' === $post_type && taxonomy_exists( 'kelompok_akreditasi' ) ) {
+			$group_name = isset( $raw_values['_stiem_akreditasi_program_studi'] ) ? sanitize_text_field( (string) $raw_values['_stiem_akreditasi_program_studi'] ) : '';
+			$group_term = '' !== $group_name ? get_term_by( 'name', $group_name, 'kelompok_akreditasi' ) : false;
+
+			if ( $group_term instanceof WP_Term ) {
+				wp_set_object_terms( $post_id, array( (int) $group_term->term_id ), 'kelompok_akreditasi', false );
+			} else {
+				wp_set_object_terms( $post_id, array(), 'kelompok_akreditasi', false );
+			}
+		}
 	}
 }
 add_action( 'save_post', 'stiem_core_save_meta_fields', 10, 2 );

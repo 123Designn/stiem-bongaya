@@ -120,6 +120,39 @@ if ( ! function_exists( 'stiem_bongaya_breadcrumb' ) ) {
 	}
 }
 
+if ( ! function_exists( 'stiem_bongaya_get_accreditation_data' ) ) {
+	/**
+	 * Mendapatkan metadata dokumen akreditasi dalam bentuk terstruktur.
+	 *
+	 * @param int $post_id ID post akreditasi.
+	 * @return array{jenis: string, status: string, kelompok: string, program_studi: string, nomor: string, tahun: string, url: string}
+	 */
+	function stiem_bongaya_get_accreditation_data( int $post_id ): array {
+		$get_meta = static function ( string $key ) use ( $post_id ): string {
+			$value = get_post_meta( $post_id, $key, true );
+
+			return is_scalar( $value ) ? trim( (string) $value ) : '';
+		};
+
+		$group_terms = wp_get_post_terms( $post_id, 'kelompok_akreditasi', array( 'fields' => 'names' ) );
+		$kelompok    = ( ! is_wp_error( $group_terms ) && ! empty( $group_terms ) ) ? trim( (string) $group_terms[0] ) : '';
+
+		if ( '' === $kelompok ) {
+			$kelompok = $get_meta( '_stiem_akreditasi_program_studi' );
+		}
+
+		return array(
+			'jenis'         => $get_meta( '_stiem_akreditasi_jenis' ),
+			'status'        => $get_meta( '_stiem_akreditasi_status' ),
+			'kelompok'      => $kelompok,
+			'program_studi' => $kelompok,
+			'nomor'         => $get_meta( '_stiem_akreditasi_nomor' ),
+			'tahun'         => $get_meta( '_stiem_akreditasi_tahun' ),
+			'url'           => esc_url_raw( $get_meta( '_stiem_akreditasi_url' ), array( 'http', 'https' ) ),
+		);
+	}
+}
+
 if ( ! function_exists( 'stiem_bongaya_get_card_meta_summary' ) ) {
 	/**
 	 * Ringkasan metadata CPT untuk ditampilkan di kartu/arsip.
@@ -236,6 +269,24 @@ if ( ! function_exists( 'stiem_bongaya_get_card_meta_summary' ) ) {
 					$items[] = $periode;
 				}
 				break;
+
+			case 'akreditasi':
+				$akreditasi = stiem_bongaya_get_accreditation_data( $post_id );
+
+				if ( '' !== $akreditasi['kelompok'] ) {
+					$items[] = $akreditasi['kelompok'];
+				}
+				if ( '' !== $akreditasi['status'] ) {
+					$items[] = sprintf(
+						/* translators: %s: status/peringkat akreditasi. */
+						__( 'Peringkat: %s', 'stiem-bongaya' ),
+						$akreditasi['status']
+					);
+				}
+				if ( '' !== $akreditasi['tahun'] ) {
+					$items[] = $akreditasi['tahun'];
+				}
+				break;
 		}
 
 		return array_slice( $items, 0, 3 );
@@ -334,6 +385,24 @@ if ( ! function_exists( 'stiem_bongaya_get_post_meta_details' ) ) {
 				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_kerja_sama_jenis', __( 'Jenis Kerja Sama', 'stiem-bongaya' ) );
 				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_kerja_sama_periode', __( 'Periode', 'stiem-bongaya' ) );
 				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_kerja_sama_url', __( 'URL Terkait', 'stiem-bongaya' ), 'url' );
+				break;
+
+			case 'akreditasi':
+				$akreditasi = stiem_bongaya_get_accreditation_data( $post_id );
+
+				if ( '' !== $akreditasi['kelompok'] ) {
+					$details[] = array(
+						'label' => __( 'Kelompok Akreditasi', 'stiem-bongaya' ),
+						'value' => $akreditasi['kelompok'],
+						'type'  => 'text',
+					);
+				}
+
+				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_akreditasi_jenis', __( 'Jenis Akreditasi', 'stiem-bongaya' ) );
+				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_akreditasi_status', __( 'Status / Peringkat Akreditasi', 'stiem-bongaya' ) );
+				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_akreditasi_nomor', __( 'Nomor Akreditasi', 'stiem-bongaya' ) );
+				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_akreditasi_tahun', __( 'Tahun', 'stiem-bongaya' ) );
+				stiem_bongaya_add_meta_detail( $details, $post_id, '_stiem_akreditasi_url', __( 'Tautan Dokumen', 'stiem-bongaya' ), 'url' );
 				break;
 		}
 

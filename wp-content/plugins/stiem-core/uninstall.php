@@ -31,6 +31,8 @@ if ( ! function_exists( 'stiem_core_uninstall_get_option_names' ) ) {
 			'stiem_core_rewrite_version',
 			'stiem_core_roles_version',
 			'stiem_core_terms_version',
+			'stiem_core_accreditation_menu_version',
+			'stiem_core_accreditation_groups_version',
 			'stiem_homepage_slider_autoplay',
 			'stiem_homepage_slider_interval',
 			'stiem_homepage_featured_post_id',
